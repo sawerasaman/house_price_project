@@ -1,0 +1,22 @@
+name: Train and Register
+on:
+  push:
+    paths:
+      - 'ml/**'
+      - 'data/**'
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - run: |
+          pip install -r ml/requirements.txt
+          pip install wandb
+      - run: |
+          python ml/train.py --data-path data/house_sample.csv --wandb-project house-price-mlops
+        env:
+          WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
